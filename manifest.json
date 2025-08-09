@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "FMovies Popup Blocker",
+  "version": "1.0",
+  "description": "Blocks popup windows and advertisements on FMovies and similar streaming sites",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "*://ww4.fmovies.co/*",
+    "*://*.fmovies.co/*",
+    "*://*.fmovies.com/*",
+    "*://*.fmovies.to/*",
+    "*://*.fmovies.wtf/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://ww4.fmovies.co/*",
+        "*://*.fmovies.co/*",
+        "*://*.fmovies.com/*",
+        "*://*.fmovies.to/*",
+        "*://*.fmovies.wtf/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "FMovies Popup Blocker",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["injected.js"],
+      "matches": ["*://*.fmovies.co/*", "*://*.fmovies.com/*", "*://*.fmovies.to/*", "*://*.fmovies.wtf/*"]
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+/* Hide popup and overlay elements */
+[class*="popup"],
+[class*="overlay"],
+[class*="modal"],
+[class*="advertisement"],
+[class*="ad-"],
+[id*="popup"],
+[id*="overlay"],
+[id*="modal"],
+[id*="advertisement"],
+[id*="ad-"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    z-index: -9999 !important;
+}
+
+/* Hide common popup containers */
+.fancybox-overlay,
+.fancybox-wrap,
+.colorbox-overlay,
+.ui-widget-overlay,
+.mfp-bg,
+.mfp-wrap {
+    display: none !important;
+}
+
+/* Hide elements that might be used as popup triggers */
+a[href*="popup"],
+a[href*="advertisement"],
+a[href*="promo"],
+a[href*="offer"],
+a[href*="casino"],
+a[href*="betting"] {
+    pointer-events: none !important;
+    display: none !important;
+}
+
+/* Hide suspicious iframes */
+iframe[src*="popup"],
+iframe[src*="advertisement"],
+iframe[src*="promo"],
+iframe[src*="offer"],
+iframe[src*="casino"],
+iframe[src*="betting"] {
+    display: none !important;
+}
+
+/* Prevent body overflow when popups try to disable scrolling */
+body.no-scroll,
+body.popup-open,
+html.no-scroll,
+html.popup-open {
+    overflow: auto !important;
+}
+
+/* Hide elements with high z-index that might be popups */
+*[style*="z-index: 999"],
+*[style*="z-index: 9999"],
+*[style*="z-index: 99999"] {
+    z-index: 1 !important;
+}
+
+/* Hide fixed position elements that look like popups */
+*[style*="position: fixed"][style*="top: 0"],
+*[style*="position: fixed"][style*="left: 0"],
+*[style*="position: absolute"][style*="top: 0"][style*="left: 0"] {
+    /* Only hide if they cover a large area (likely popups) */
+    max-width: 50vw !important;
+    max-height: 50vh !important;
+}
+
+/* Prevent click-jacking overlays */
+*[style*="position: absolute"][style*="width: 100%"][style*="height: 100%"] {
+    pointer-events: none !important;
+}
+
+/* Hide notification bars that might contain popup triggers */
+.notification-bar,
+.promo-bar,
+.banner-ad {
+    display: none !important;
+}
+
+/* Block all external links that open in new tabs (but allow video players) */
+a[target="_blank"]:not([href*="fmovies"]):not([class*="player"]):not([class*="video"]):not([id*="player"]):not([id*="video"]) {
+    pointer-events: none !important;
+    opacity: 0.5 !important;
+}
+
+/* Hide elements commonly used for ads/popups */
+*[class*="casino"],
+*[class*="bet"],
+*[class*="gambling"],
+*[class*="promo"],
+*[class*="bonus"],
+*[id*="casino"],
+*[id*="bet"],
+*[id*="gambling"],
+*[id*="promo"],
+*[id*="bonus"] {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* Prevent click-jacking with invisible overlays */
+*[style*="position: absolute"][style*="z-index"][style*="opacity: 0"] {
+    pointer-events: none !important;
+    display: none !important;
+}
+
+*[style*="position: fixed"][style*="z-index"][style*="opacity: 0"] {
+    pointer-events: none !important;
+    display: none !important;
+}
+
+/* Block iframe ads more aggressively (but preserve video players) */
+iframe[src*="ads"]:not([src*="player"]):not([src*="video"]),
+iframe[src*="casino"]:not([src*="player"]):not([src*="video"]),
+iframe[src*="bet"]:not([src*="player"]):not([src*="video"]),
+iframe[src*="gambling"]:not([src*="player"]):not([src*="video"]),
+iframe[src*="doubleclick"],
+iframe[src*="googlesyndication"],
+iframe[src*="adsystem"] {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+/* Don't hide video player iframes and allow all video-related elements */
+iframe[src*="player"],
+iframe[src*="video"],
+iframe[src*="embed"],
+iframe[class*="player"],
+iframe[class*="video"],
+iframe[id*="player"],
+iframe[id*="video"],
+video,
+audio,
+.player,
+.video,
+#player,
+#video,
+[class*="play"],
+[id*="play"] {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+/* Allow main content areas that might contain video players */
+.content,
+#content,
+.main,
+#main,
+.movie-content,
+.video-content {
+    display: block !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+}
+
+/* Hide suspicious div containers */
+div[onclick*="window.open"],
+div[onclick*="popup"],
+span[onclick*="window.open"],
+span[onclick*="popup"] {
+    display: none !important;
+    pointer-events: none !important;
+}
